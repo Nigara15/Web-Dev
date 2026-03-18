@@ -1,0 +1,25 @@
+<h1>Online Store</h1>
+<div class="categories">
+  <button
+    *ngFor="let category of categories"
+    (click)="selectCategory(category.id)">{{category.name}}</button>
+</div>
+<div *ngIf="selectedCategoryId;else noCategory">
+  <app-product-list
+    [products]="selectedProducts">
+  </app-product-list>
+</div>
+<ng-template #noCategory>
+  <p>Please select a category</p>
+</ng-template>
+<nav>
+  <a routerLink="/home" routerLinkActive="active">Home</a>
+  <a routerLink="/about" routerLinkActive="active">About</a>
+  <a routerLink="/albums" routerLinkActive="active">Albums</a>
+</nav>
+<hr>
+<nav class="navbar">
+  <a routerLink="/home" routerLinkActive="active">Home</a>
+  <a routerLink="/users" routerLinkActive="active">Users</a>
+</nav>
+<router-outlet></router-outlet>

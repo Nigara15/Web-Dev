@@ -1,0 +1,8 @@
+<h2>Albums</h2>
+<div *ngIf="loading">Loading...</div>
+<ul *ngIf="!loading">
+  <li *ngFor="let album of albums">
+    {{ album.id }} - {{ album.title }}
+    <button (click)="deleteAlbum(album.id)">Delete</button>
+  </li>
+</ul>
